@@ -1,0 +1,80 @@
+Global:
+  wquant: true
+  wbit: [1.58, 2, 4]
+  aquant: false
+  abit: [32]
+
+  wasym: true
+  set-last-layer: null
+
+  root: ./data/cifar100
+  seed: []
+  legend: cifar100
+
+  n_shadows: 64
+
+  batch_size: 128
+  n_samples: 1024
+
+  stage:
+    target: true
+    shadows: true
+    quant: true
+    attack: true
+  
+  quant: 
+    AdaRound: true
+    BRECQ: true
+    OBC: true  
+
+  cycles: 1
+  model: resnet18
+  n_queries: 2
+  key_params: ["legend"]
+  auto_quant: false
+
+
+
+Train:
+  lr: 0.1
+  epochs: 100
+  model: resnet18
+  pkeep: 0.5
+  Type: "target model"
+  key_params: ["epochs", "lr", "Type"]
+
+Shadow:
+  lr: 0.1
+  epochs: 100
+  model: resnet18
+  pkeep: 0.5
+  Type: "shadow model"
+  key_params: ["epochs", "lr", "Type"]
+
+AdaRound:
+  Type: "AdaRound quantized model"
+  key_params: ["wbits", "Type"]
+
+OBC:
+  Type: "OBC quantized model"
+  rel_damp: 0.0
+  actsym: false
+  aminmax: false
+  wperweight: false
+  wminmax: false
+  nrounds: 10
+  bnt_batches: 100
+  key_params: ["wbits", "Type"]
+  
+BRECQ:
+  Type: "BRECQ quantized model"
+  channel_wise: true
+  iters_w: 20000
+  weight: 0.01
+  b_start: 20
+  b_end: 2
+  warmup: 0.2
+  iters_a: 5000
+  lr: 4e-4
+  p: 2.4
+  key_params: ["wbits", "Type"]
