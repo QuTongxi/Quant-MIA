@@ -1,7 +1,7 @@
 import torch
 from torch import nn
 from .quant_layer import Log3Quantizer, round_ste
-import tqdm
+from tqdm import tqdm
 
 
 class AdaRoundQuantizer(nn.Module):

@@ -163,7 +163,7 @@ class TrueOBS:
             torch.cuda.synchronize()
             tqdm.write('%04d %04d time %.2f' % (i1, i2, time.time() - tick))
 
-        tqdm.write('error', torch.sum(Losses).item())
+        tqdm.write(f'error {torch.sum(Losses).item()}')
         self.layer.weight.data = Q.reshape(self.layer.weight.shape)
         if DEBUG:
             tqdm.write(torch.sum((self.layer(self.inp1) - self.out1) ** 2) / 128)

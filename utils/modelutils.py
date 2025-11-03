@@ -57,7 +57,9 @@ class ModelManager:
                                 break
                     if flag: break
                             
-            tqdm.write(f'auto find target model, get {self.target_id}')          
+            tqdm.write(f'auto find target model, get {self.target_id}')  
+                              
+                    
             return self.target, self.target_id
         
     def get_quantized_models(self):

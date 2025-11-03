@@ -91,7 +91,7 @@ def main_OBC(args, key_dict=None):
             handles.append(layersd[name].register_forward_hook(add_batch(name)))
         for i in range(args.nrounds):
             for j, batch in enumerate(cali_loader):
-                tqdm.write(i, j)
+                tqdm.write(f'{i}, {j}')
                 with torch.no_grad():
                     run(modeld, batch)
         for h in handles:

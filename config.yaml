@@ -7,9 +7,9 @@ Global:
   wasym: true
   set-last-layer: null
 
-  root: ./data/cifar100
+  root: ./data/cifar100 # path to dataset
   seed: []
-  legend: cifar100
+  legend: cifar100 # cifar10, cifar100, TinyImageNet
 
   n_shadows: 64
 
@@ -17,10 +17,10 @@ Global:
   n_samples: 1024
 
   stage:
-    target: true
-    shadows: true
-    quant: true
-    attack: true
+    target: true # train target model
+    shadows: true # train shadow models
+    quant: true # quantize models
+    attack: true # perform the attack
   
   quant: 
     AdaRound: true

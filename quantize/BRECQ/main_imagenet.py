@@ -13,7 +13,7 @@ from utils.loader import DatasetLoader
 from utils.modelutils import save_quant_model, model_manager
 from utils.evaluate import get_acc
 from lira.prepare import inference_and_score
-import tqdm
+from tqdm import tqdm
 
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 

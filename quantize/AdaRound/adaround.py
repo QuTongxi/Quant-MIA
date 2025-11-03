@@ -2,7 +2,7 @@ import torch
 from torch import nn
 from .quantizer import *
 from .quant_utils import *
-import tqdm
+from tqdm import tqdm
 
 
 class AdaRoundQuantizer(nn.Module):

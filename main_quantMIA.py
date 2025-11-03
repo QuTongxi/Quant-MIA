@@ -272,7 +272,7 @@ if __name__ == "__main__":
     model_manager._prepare(args['Global']['legend'])
 
     for idx in range(args["Global"]["cycles"]):
-        cycle = f"Cycle {idx + 1}/{args["Global"]["cycles"]}"    
+        cycle = f"Cycle {idx + 1}/{args['Global']['cycles']}"    
         seed_manager = SeedManager()
         if len(args["Global"]["seed"]) > 0:
             seed = args["Global"]["seed"][idx % len(args["Global"]["seed"])]

@@ -214,7 +214,8 @@ def attack(args):
     load_shadow_data(base_dir=dir, n_shadows=args.n_shadows)
     
     # attack full model
-    load_data(args, model_manager.get_keep_file(), model_manager.get_keep_file().replace('.npy', '_scores.npy'))
+    if model_manager.get_target():
+        load_data(args, model_manager.get_keep_file(), model_manager.get_keep_file().replace('.npy', '_scores.npy'))
     attack_model()
     save_attack_results(model_manager.get_target_params(), model_manager.get_target()[1], attack_results)
     

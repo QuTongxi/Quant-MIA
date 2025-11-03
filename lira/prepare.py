@@ -26,7 +26,7 @@ def load_one(save_dir, dataset, datapath):
     COUNT = predictions.shape[0]
     y_true = predictions[np.arange(COUNT), :, labels[:COUNT]]
 
-    tqdm.write("mean acc", np.mean(predictions[:, 0, :].argmax(1) == labels[:COUNT]))
+    tqdm.write("mean acc"+str(np.mean(predictions[:, 0, :].argmax(1) == labels[:COUNT])))
 
     predictions[np.arange(COUNT), :, labels[:COUNT]] = 0
     y_wrong = np.sum(predictions, axis=-1)
